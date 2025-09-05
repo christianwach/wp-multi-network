@@ -106,6 +106,18 @@ class WP_MS_Network_Command {
 			WP_CLI::error( $network_id );
 		}
 
+		// Self-activate on new network.
+		if ( ! empty( $network_id ) ) {
+			update_network_option(
+				$network_id,
+				'active_sitewide_plugins',
+				array(
+					'wp-multi-network/wpmn-loader.php' => time(),
+				)
+			);
+		}
+
+		// Success!
 		WP_CLI::success( sprintf( 'Created network %d.', $network_id ) );
 	}
 
